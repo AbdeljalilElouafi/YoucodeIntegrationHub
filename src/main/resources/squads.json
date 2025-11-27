@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Squad_0",
+    "leader": "Sara tougha",
+    "members": ["ghizlane bouaddi", "ABDELJAAALILLL", "Mohamed Amine Rahmani", "Mellouki Otman"],
+    "games": ["Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture"]
+  },
+  {
+    "name": "Squad_1",
+    "leader": "marouane bichara",
+    "members": ["Fatima-Ezzahrae Boukhali", "ILYAS AIT BEN LHOUSSAIN", "soufyane el omrani", "Aymane El-hassouni"],
+    "games": ["Tir à la corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de balles", "Saisie de Gobelets", "Lancer de précision", "Quiz Culture", "Pierre-Feuille-Ciseaux"]
+  },
+  {
+    "name": "Squad_2",
+    "leader": "soulayman jaafar",
+    "members": ["mouna saiss", "anouar hamza", "KHAOUA AYOUB", "Youssef Boudouar"],
+    "games": ["Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la corde"]
+  },
+  {
+    "name": "Squad_3",
+    "leader": "smail najim",
+    "members": ["Hajar Elmouhili", "Driss Nafii", "El habib Ridouane", "zennane nouh"],
+    "games": ["Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales"]
+  },
+  {
+    "name": "Squad_4",
+    "leader": "Oujaber Ousama",
+    "members": ["safaa chtaoui", "Hamza Hajjaji", "Youssef faouzi", "achraf abdelhakim essaloua"],
+    "games": ["Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion"]
+  },
+  {
+    "name": "Squad_5",
+    "leader": "Aymen JEBRANE",
+    "members": ["nohaila ait hammad", "Lahcen Akdime", "Mohamed Amine Teljaoui", "chouaib loubbati"],
+    "games": ["Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes"]
+  },
+  {
+    "name": "Squad_6",
+    "leader": "zakaria elouannasse",
+    "members": ["MAKHFI Ghita", "wassim oucouc", "Aymen oumaalla", "Djamaoui Anas"],
+    "games": ["Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets"]
+  },
+  {
+    "name": "Squad_7",
+    "leader": "hamza elboukri",
+    "members": ["boutaina jad", "hamza el kabraoui", "kadiri Mohamed", "Ismail Dakhlani"],
+    "games": ["Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles"]
+  },
+  {
+    "name": "Squad_8",
+    "leader": "ilyass marghine",
+    "members": ["yassmine jabal", "abdellah moukarrame", "Oussama Ait Youss", "oirgari abderrahman"],
+    "games": ["Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets"]
+  },
+  {
+    "name": "Squad_9",
+    "leader": "harit ennair",
+    "members": ["Ilham elharchaouy", "taha ihmadi", "Rihab Mahdi", "Ismail Ben mezi"],
+    "games": ["Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision"]
+  },
+  {
+    "name": "Squad_10",
+    "leader": "EDDAHMANI MOHAMED",
+    "members": ["Salma tergui", "Miloud Rafya", "Adam Aarbouba", "ESSALHI MOUSSA"],
+    "games": ["Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture"]
+  },
+  {
+    "name": "Squad_11",
+    "leader": "HADOUI ABDELKEBIR",
+    "members": ["zakaria lafhiel", "Mohamed Ouzzat", "mouad sartati", "mohamed boussouir"],
+    "games": ["Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux"]
+  },
+  {
+    "name": "Squad_12",
+    "leader": "abdelouafi oubenali",
+    "members": ["Ammar Kasimi", "zakaria allam", "Aadnane El Azzouzi", "aziz boujjada"],
+    "games": ["Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde"]
+  },
+  {
+    "name": "Squad_13",
+    "leader": "keltoum malouki",
+    "members": ["khalil elqaddabi", "oussama chentouf", "Houmdi Salah", "Abdelhakim Baâlla"],
+    "games": ["Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales"]
+  },
+  {
+    "name": "Squad_14",
+    "leader": "ameksa khadija",
+    "members": ["anouar ech-charai", "Mourad Kadiri", "oussama el aimar", "Hamza Annane"],
+    "games": ["Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion"]
+  },
+  {
+    "name": "Squad_15",
+    "leader": "foullane mohamed",
+    "members": ["EL HOUCINE NAIT BRAHIM", "El Makhtar laarif", "Moussaoui Abderrahim", "ABDELILAH OUSLIMANE"],
+    "games": ["Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes"]
+  },
+  {
+    "name": "Squad_16",
+    "leader": "ayoub labit",
+    "members": ["Ali Kara", "AITCHATTOU Younes", "Abdellah Ait Bhou", "Abdellah Idfath"],
+    "games": ["Lancer de Balles", "Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets"]
+  },
+  {
+    "name": "Squad_17",
+    "leader": "yassine jarir",
+    "members": ["Aicha ElYadri", "mohammed bentis", "mustapha moutaki", "oussama eddarrajy"],
+    "games": ["Saisie de Gobelets", "Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles"]
+  },
+  {
+    "name": "Squad_18",
+    "leader": "ahmed foullane",
+    "members": ["Yassir Mahir", "ghandour abdelhak", "Mohamed Aymane Jaafouri", "Morad Benaissa"],
+    "games": ["Lancer de Précision", "Quiz Culture", "Pierre-Feuille-Ciseaux", "Tir à la Corde", "Chaises musicales", "Course Morpion", "Jeu de Mimes", "Tour de Gobelets", "Lancer de Balles", "Saisie de Gobelets"]
+  }
+]
