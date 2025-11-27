@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma Integration Day</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Share Tech Mono', monospace; }
+        .glitch-text { text-shadow: 2px 0 #0f0, -2px 0 #00f; }
+        /* Custom Scrollbar for Matrix feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { bg: #000; }
+        ::-webkit-scrollbar-thumb { background: #004400; }
+        ::-webkit-scrollbar-thumb:hover { background: #00ff00; }
+    </style>
+</head>
+<body class="bg-black text-green-500 min-h-screen p-4 selection:bg-green-900 selection:text-white">
+
+<!-- Header -->
+<header class="max-w-4xl mx-auto border-b border-green-800 pb-4 mb-8 flex justify-between items-center">
+    <div>
+        <h1 class="text-4xl font-bold glitch-text">ENIGMA INTEGRATION</h1>
+        <p class="text-xs text-green-700 mt-1">SYSTEM_STATUS: ONLINE // DAY_01</p>
+    </div>
+    <button id="authBtn" onclick="toggleAuthModal()" class="border border-green-600 px-4 py-1 hover:bg-green-900 transition text-sm">
+        [ LOGIN ]
+    </button>
+    <button id="logoutBtn" onclick="doLogout()" class="hidden border border-red-600 text-red-500 px-4 py-1 hover:bg-red-900 transition text-sm">
+        [ LOGOUT ]
+    </button>
+</header>
+
+<main class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- Leaderboard Section -->
+    <div class="border border-green-800 p-4 bg-gray-900 bg-opacity-50">
+        <h2 class="text-2xl mb-4 border-b border-green-900 pb-2">>> LEADERBOARD</h2>
+        <div class="h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+            <table class="w-full text-left">
+                <thead>
+                <tr class="text-green-700 border-b border-green-900">
+                    <th class="py-2">RANK</th>
+                    <th class="py-2">SQUAD</th>
+                    <th class="py-2 text-right">SCORE</th>
+                </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                <tr><td colspan="3" class="text-center py-4 animate-pulse">Scanning database...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Organizer Dashboard -->
+    <div id="organizerPanel" class="hidden flex flex-col gap-6">
+        <div class="border border-green-600 p-4 bg-green-900 bg-opacity-20">
+            <h3 class="text-xl mb-2">>> COMMAND CONSOLE</h3>
+            <p>OPERATOR: <span id="orgName" class="font-bold text-white">Unknown</span></p>
+            <p>ASSIGNMENT: <span id="orgGame" class="text-xs text-green-300">Classified</span></p>
+        </div>
+
+        <div class="border border-green-600 p-4 flex-1">
+            <h3 class="text-xl mb-4 text-center">DECLARE ROUND WINNER</h3>
+            <div class="flex flex-col gap-4">
+                <label class="text-sm text-green-700">SELECT WINNING SQUAD:</label>
+                <select id="squadSelect" class="bg-black border border-green-500 p-2 text-green-400 focus:outline-none focus:ring-1 focus:ring-green-400">
+                    <option value="">-- Select Squad --</option>
+                </select>
+
+                <button onclick="addPoint()" class="mt-4 bg-green-700 text-black font-bold py-3 hover:bg-green-500 transition border border-green-500">
+                    CONFIRM PROTOCOL (+1 POINT)
+                </button>
+                <div id="actionMsg" class="h-6 text-center text-sm mt-2 text-white"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Info Panel -->
+    <div id="publicPanel" class="border border-green-800 p-4 flex flex-col justify-center items-center text-center opacity-50">
+        <h3 class="text-6xl font-bold opacity-20">20</h3>
+        <p class="text-xl">SQUADS DETECTED</p>
+        <div class="h-8"></div>
+        <h3 class="text-6xl font-bold opacity-20">10</h3>
+        <p class="text-xl">ROUNDS PENDING</p>
+    </div>
+</main>
+
+<!-- Login Modal -->
+<div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50">
+    <div class="border border-green-500 bg-black p-8 max-w-sm w-full shadow-[0_0_15px_rgba(0,255,0,0.3)]">
+        <h2 class="text-2xl mb-6 text-center glitch-text">AUTHENTICATE</h2>
+        <input type="text" id="username" placeholder="USERNAME" class="w-full bg-gray-900 border-b border-green-700 p-2 mb-4 text-green-500 focus:outline-none">
+        <input type="password" id="password" placeholder="PASSWORD" class="w-full bg-gray-900 border-b border-green-700 p-2 mb-6 text-green-500 focus:outline-none">
+        <div class="flex gap-4">
+            <button onclick="toggleAuthModal()" class="flex-1 py-2 text-xs text-green-700 hover:text-green-500 border border-transparent hover:border-green-900">CANCEL</button>
+            <button onclick="doLogin()" class="flex-1 bg-green-800 text-black font-bold py-2 hover:bg-green-600 transition">ACCESS</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Use relative path so it works on localhost AND ngrok
+    const API_URL = '/api';
+
+    let currentUser = null;
+    let allSquads = [];
+
+    window.onload = () => {
+        fetchLeaderboard();
+        setInterval(fetchLeaderboard, 5000);
+        checkSession();
+    };
+
+    async function fetchLeaderboard() {
+        try {
+            const res = await axios.get(`${API_URL}/leaderboard`);
+            allSquads = res.data;
+            renderLeaderboard(res.data);
+            populateSelect(res.data);
+        } catch (err) {
+            console.error("Connection Lost:", err);
+        }
+    }
+
+    async function doLogin() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        try {
+            const res = await axios.post(`${API_URL}/login`, { username: user, password: pass });
+            currentUser = res.data;
+            sessionStorage.setItem('enigma_user', JSON.stringify(currentUser));
+            updateUIState();
+            toggleAuthModal();
+        } catch (err) {
+            alert("ACCESS DENIED");
+        }
+    }
+
+    function doLogout() {
+        sessionStorage.removeItem('enigma_user');
+        currentUser = null;
+        updateUIState();
+    }
+
+    async function addPoint() {
+        const squadId = document.getElementById('squadSelect').value;
+        if(!squadId) return;
+        const msg = document.getElementById('actionMsg');
+        msg.innerText = "TRANSMITTING...";
+        try {
+            await axios.post(`${API_URL}/add-point`, { squadId: squadId });
+            msg.innerText = "SUCCESS: SCORE UPDATED";
+            msg.classList.add('text-green-400');
+            fetchLeaderboard();
+            setTimeout(() => msg.innerText = "", 2000);
+        } catch (err) {
+            msg.innerText = "ERROR: TRANSMISSION FAILED";
+            msg.classList.add('text-red-500');
+        }
+    }
+
+    function renderLeaderboard(squads) {
+        const tbody = document.getElementById('leaderboardBody');
+        tbody.innerHTML = '';
+        squads.forEach((squad, index) => {
+            const rank = index + 1;
+            let rowColor = 'text-green-500';
+            if (rank === 1) rowColor = 'text-yellow-400 font-bold';
+            const html = `
+                    <tr class="border-b border-green-900/50 hover:bg-green-900/20 transition">
+                        <td class="py-2 pl-2 text-sm text-gray-500">#${rank < 10 ? '0'+rank : rank}</td>
+                        <td class="py-2 ${rowColor}">${squad.name}</td>
+                        <td class="py-2 text-right pr-2 font-mono text-xl">${squad.score}</td>
+                    </tr>`;
+            tbody.insertAdjacentHTML('beforeend', html);
+        });
+    }
+
+    function populateSelect(squads) {
+        const select = document.getElementById('squadSelect');
+        if (select.options.length > 1) return;
+        const sorted = [...squads].sort((a,b) => a.name.localeCompare(b.name));
+        sorted.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.id;
+            opt.innerText = s.name;
+            select.appendChild(opt);
+        });
+    }
+
+    function checkSession() {
+        const saved = sessionStorage.getItem('enigma_user');
+        if (saved) {
+            currentUser = JSON.parse(saved);
+            updateUIState();
+        }
+    }
+
+    function updateUIState() {
+        const loginBtn = document.getElementById('authBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const orgPanel = document.getElementById('organizerPanel');
+        const pubPanel = document.getElementById('publicPanel');
+        if (currentUser) {
+            loginBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+            orgPanel.classList.remove('hidden');
+            pubPanel.classList.add('hidden');
+            document.getElementById('orgName').innerText = currentUser.username.toUpperCase();
+            document.getElementById('orgGame').innerText = currentUser.gameName;
+        } else {
+            loginBtn.classList.remove('hidden');
+            logoutBtn.classList.add('hidden');
+            orgPanel.classList.add('hidden');
+            pubPanel.classList.remove('hidden');
+        }
+    }
+
+    function toggleAuthModal() {
+        document.getElementById('loginModal').classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>
